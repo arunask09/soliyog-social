@@ -1,7 +1,7 @@
 ---
 slug: 2026-11-29-junior-ai-engineer
 date: 2026-11-29
-status: approved
+status: posted
 theme: light
 platforms: [instagram, facebook, linkedin, telegram]
 source_url: https://www.soliyog.com/jobs/1752
@@ -66,9 +66,9 @@ caption_telegram: |
   Not affiliated with AccorCorpo. Check their careers page before applying.
   
   #junioraiengineer #fresherjobs
-image_url:
-posted_at:
-post_ids:
+image_url: https://cdn.jsdelivr.net/gh/arunask09/soliyog-social@4308b97e5820f844a3ba101f8a3cb40452d7490b/social/soliyog/queue/assets/2026-11-29-2026-11-29-junior-ai-engineer.jpg
+posted_at: 2026-11-29T03:31:27.307Z
+post_ids: {"facebook":"1289252704274108_122138832993464634","instagram":"18503800699108872","linkedin":"6b0b9c831a50ad40508da6ba","telegram":"152"}
 ---
 
 # Junior AI Engineer — AccorCorpo
