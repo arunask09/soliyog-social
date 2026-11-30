@@ -1,7 +1,7 @@
 ---
 slug: 2026-11-30-junior-rpa-developer
 date: 2026-11-30
-status: approved
+status: posted
 theme: dark
 platforms: [instagram, facebook, linkedin, telegram]
 source_url: https://www.soliyog.com/jobs/1764
@@ -69,9 +69,9 @@ caption_telegram: |
   Not affiliated with Equiniti. Check their careers page before applying.
   
   #juniorrpadeveloper #fresherjobs
-image_url:
-posted_at:
-post_ids:
+image_url: https://cdn.jsdelivr.net/gh/arunask09/soliyog-social@837dd312300ff21bf68da3f79f495da480dad3fe/social/soliyog/queue/assets/2026-11-30-2026-11-30-junior-rpa-developer.jpg
+posted_at: 2026-11-30T03:31:29.697Z
+post_ids: {"facebook":"1289252704274108_122139099843464634","instagram":"17900461254614253","linkedin":"6b0cee05f3fb62025693513d","telegram":"154"}
 ---
 
 # Junior RPA Developer — Equiniti
