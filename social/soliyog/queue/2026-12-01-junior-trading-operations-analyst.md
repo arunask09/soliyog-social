@@ -1,7 +1,7 @@
 ---
 slug: 2026-12-01-junior-trading-operations-analyst
 date: 2026-12-01
-status: ready
+status: approved
 theme: light
 platforms: [instagram, facebook, linkedin, telegram]
 source_url: https://www.soliyog.com/jobs/1771
@@ -17,15 +17,21 @@ caption_instagram: |
   Type: Full-time
   Apply by: 26 Dec
   
+  Soliyog's read: The listing excerpt lacks specific skill requirements, but working in proprietary trading operations means supporting firm capital and risk management workflows. Be ready for strict operational demands across global financial markets.
+  
   Full listing and how to apply — link in bio.
   Not affiliated with DV Trading. Check their careers page before applying.
   
   #juniortradingoperationsa #fresherjobs
+  
+  Join our Telegram for daily fresher job alerts — link in bio.
 caption_facebook: |
   Junior Trading Operations Analyst at DV Trading
   
   Type: Full-time
   Apply by: 26 Dec
+  
+  Soliyog's read: The listing excerpt lacks specific skill requirements, but working in proprietary trading operations means supporting firm capital and risk management workflows. Be ready for strict operational demands across global financial markets.
   
   Full listing and how to apply — link in the comments.
   Not affiliated with DV Trading. Check their careers page before applying.
@@ -37,16 +43,22 @@ caption_linkedin: |
   Type: Full-time
   Apply by: 26 Dec
   
+  Soliyog's read: The listing excerpt lacks specific skill requirements, but working in proprietary trading operations means supporting firm capital and risk management workflows. Be ready for strict operational demands across global financial markets.
+  
   Full listing and how to apply:
   https://www.soliyog.com/jobs/1771
   Not affiliated with DV Trading. Check their careers page before applying.
   
   #juniortradingoperationsa #fresherjobs
+  
+  Join our Telegram for daily fresher job alerts: https://t.me/soliyogjobupdates
 caption_telegram: |
   Junior Trading Operations Analyst at DV Trading
   
   Type: Full-time
   Apply by: 26 Dec
+  
+  Soliyog's read: The listing excerpt lacks specific skill requirements, but working in proprietary trading operations means supporting firm capital and risk management workflows. Be ready for strict operational demands across global financial markets.
   
   Full listing and how to apply:
   https://www.soliyog.com/jobs/1771
