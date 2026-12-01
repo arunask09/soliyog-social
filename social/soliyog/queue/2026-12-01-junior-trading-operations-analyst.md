@@ -1,7 +1,7 @@
 ---
 slug: 2026-12-01-junior-trading-operations-analyst
 date: 2026-12-01
-status: approved
+status: failed
 theme: light
 platforms: [instagram, facebook, linkedin, telegram]
 source_url: https://www.soliyog.com/jobs/1771
@@ -65,9 +65,9 @@ caption_telegram: |
   Not affiliated with DV Trading. Check their careers page before applying.
   
   #juniortradingoperationsa #fresherjobs
-image_url:
+image_url: https://cdn.jsdelivr.net/gh/arunask09/soliyog-social@bfca329f212dac4447b1676fd16e4f25166cf3b0/social/soliyog/queue/assets/2026-12-01-2026-12-01-junior-trading-operations-analyst.jpg
 posted_at:
-post_ids:
+post_ids: {"facebook":"1289252704274108_122139357015464634","instagram":"17965299528000780","linkedin":"6b0e3f800da1630b29bc030f"}
 ---
 
 # Junior Trading Operations Analyst — DV Trading
