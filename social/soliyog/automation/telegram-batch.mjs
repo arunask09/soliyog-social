@@ -117,13 +117,33 @@ async function main() {
     process.exit(1);
   }
 
-  const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+  // Retry network blips ("fetch failed") and Telegram 429/5xx; fail fast on other 4xx
+  // (bad token / chat id won't fix themselves). 3 attempts, 5s then 15s backoff.
+  const send = () => fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ chat_id: TELEGRAM_CHANNEL_ID, text, disable_web_page_preview: true }),
+    signal: AbortSignal.timeout(20_000),
   });
-  const j = await res.json();
-  if (!j.ok) throw new Error(`telegram: ${j.description || 'sendMessage failed'}`);
+  const delays = [5_000, 15_000];
+  let j;
+  for (let attempt = 1; ; attempt++) {
+    let retryable, why;
+    try {
+      const res = await send();
+      j = await res.json().catch(() => ({ ok: false, description: `HTTP ${res.status}` }));
+      if (j.ok) break;
+      retryable = res.status === 429 || res.status >= 500;
+      why = j.description || `HTTP ${res.status}`;
+      if (res.status === 429 && j.parameters?.retry_after) delays[attempt - 1] = j.parameters.retry_after * 1000;
+    } catch (e) {
+      retryable = true;
+      why = e.cause?.code || e.message;
+    }
+    if (!retryable || attempt > delays.length) throw new Error(`telegram: ${why} (attempt ${attempt})`);
+    console.log(`telegram send attempt ${attempt} failed (${why}) — retrying in ${delays[attempt - 1] / 1000}s`);
+    await new Promise((r) => setTimeout(r, delays[attempt - 1]));
+  }
   console.log('Telegram batch ok', j.result.message_id);
 
   writeFileSync(SEEN_FILE, JSON.stringify([...new Set([...batchSeen, ...newlySeen])], null, 0) + '\n');
