@@ -114,6 +114,14 @@ test('nextDate falls back to a given today when there are no queue dates', () =>
   assert.equal(nextDate([], '2026-09-05'), '2026-09-05');
 });
 
+test('nextDate never returns a date before the floor (queue stalled for weeks)', () => {
+  assert.equal(nextDate(['2026-11-30', '2026-12-01'], '2026-12-29'), '2026-12-29');
+});
+
+test('nextDate ignores the floor when the queue already runs past it', () => {
+  assert.equal(nextDate(['2026-12-30'], '2026-12-29'), '2026-12-31');
+});
+
 test('countPending counts draft, ready and approved only', () => {
   const items = [
     { status: 'draft' }, { status: 'ready' }, { status: 'approved' },

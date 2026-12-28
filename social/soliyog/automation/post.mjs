@@ -127,6 +127,44 @@ async function pickLiveUrl(urls) {
   return urls.at(-1);
 }
 
+// Telegram sendPhoto: by URL first (Telegram fetches it), then — if Telegram couldn't
+// fetch it (jsDelivr cold cache, 2026-12-01) — by uploading the local JPEG as multipart.
+// Network-level errors ("fetch failed", 2026-11-21) retry with backoff; API rejections
+// fall through to the next method. Returns the message_id, or throws.
+async function sendTelegramPhoto(photoUrl, localPath, caption) {
+  const endpoint = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendPhoto`;
+  const methods = [
+    () => ({ headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chat_id: TELEGRAM_CHANNEL_ID, photo: photoUrl, caption }) }),
+    () => {
+      const fd = new FormData();
+      fd.append('chat_id', TELEGRAM_CHANNEL_ID);
+      fd.append('caption', caption);
+      fd.append('photo', new Blob([readFileSync(localPath)], { type: 'image/jpeg' }), 'poster.jpg');
+      return { body: fd };
+    },
+  ];
+  let lastErr;
+  for (const [i, make] of methods.entries()) {
+    if (i === 1 && !existsSync(localPath)) break;
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      let tj;
+      try {
+        tj = await (await fetch(endpoint, { method: 'POST', ...make() })).json();
+      } catch (e) {
+        lastErr = new Error(`${e.message} (network)`);
+        console.warn(`telegram network error (attempt ${attempt}): ${e.message} — retrying in ${attempt * 5}s`);
+        await new Promise((r) => setTimeout(r, attempt * 5000));
+        continue;
+      }
+      if (tj.ok) return String(tj.result.message_id);
+      lastErr = new Error(tj.description || 'sendPhoto failed');
+      console.warn(`telegram ${i === 0 ? 'by-URL' : 'upload'} rejected: ${lastErr.message}`);
+      break; // API rejection: no point retrying the same method
+    }
+  }
+  throw lastErr || new Error('sendPhoto failed');
+}
+
 // 2. commit + push both images so jsDelivr / raw can serve them, pin the SHA
 let fbUrl, igUrl;
 if (dry) {
@@ -290,28 +328,17 @@ try {
     if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHANNEL_ID) {
       console.warn('telegram: skipped (TELEGRAM_BOT_TOKEN / TELEGRAM_CHANNEL_ID not set)');
     } else {
-      // Retry only network-level errors ("fetch failed" = connection never completed; hit
-      // 2026-11-21 after FB/IG/LinkedIn were already live). An API rejection (tj.ok false)
-      // is not retried — that's a real problem, not a blip.
-      let tr;
-      for (let attempt = 1; ; attempt++) {
-        try {
-          tr = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendPhoto`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ chat_id: TELEGRAM_CHANNEL_ID, photo: igUrl, caption: capTG }),
-          });
-          break;
-        } catch (e) {
-          if (attempt >= 3) throw new Error(`telegram: ${e.message} (after ${attempt} attempts)`);
-          console.warn(`telegram network error (attempt ${attempt}): ${e.message} — retrying in ${attempt * 5}s`);
-          await new Promise((r) => setTimeout(r, attempt * 5000));
-        }
+      // Non-fatal, like a missing token: by now FB/IG/LinkedIn are usually live, and a
+      // throw here marks the item `failed`, which also stops next-post from scaffolding
+      // — 2026-12-01 a single "failed to get HTTP URL content" stalled the whole queue
+      // for four weeks with every run green. So: try the URL, then upload the bytes,
+      // then warn and move on with the post marked `posted` (no telegram id).
+      try {
+        post_ids.telegram = await sendTelegramPhoto(igUrl, resolve(root, jpgRel), capTG);
+        console.log('Telegram ok', post_ids.telegram);
+      } catch (e) {
+        console.warn(`telegram skipped (other platforms are live): ${e.message}`);
       }
-      const tj = await tr.json();
-      if (!tj.ok) throw new Error(`telegram: ${tj.description || 'sendPhoto failed'}`);
-      post_ids.telegram = String(tj.result.message_id);
-      console.log('Telegram ok', post_ids.telegram);
     }
   }
   persist({ status: 'posted', posted_at: new Date().toISOString(), post_ids: JSON.stringify(post_ids) });

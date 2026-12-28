@@ -11,6 +11,9 @@
  *
  *   node next-post.mjs             # scrape + scaffold + commit + push, emit GITHUB_OUTPUT
  *   node next-post.mjs --dry-run   # print the guard count, the pick, the target date; touch nothing
+ *   node next-post.mjs --if-empty  # self-heal: scaffold only when nothing is pending at all
+ *                                  # (daily-post runs this on days nothing posted, so a queue
+ *                                  # that ran dry — e.g. after a `failed` item — refills itself)
  *
  * Guard: stops once the queue holds 3 un-posted items (draft + ready + approved).
  * Non-fatal by design: a scrape failure or "no candidate" logs and exits 0 —
@@ -92,13 +95,16 @@ export function pickCandidates(rows, seen, n, { fresherOnly = true } = {}) {
   return (fresherOnly ? unseen.filter(isFresherRole) : unseen).slice(0, n);
 }
 
-// Day after the latest YYYY-MM-DD in the list; `today` when the list is empty.
-export function nextDate(dates, today) {
+// Day after the latest YYYY-MM-DD in the list, but never before `floor` (when given).
+// The floor matters after a stall: with the queue's last item weeks old, "day after
+// latest" would scaffold a long-past date (2026-12 stall: last item 12-01, run 12-28).
+export function nextDate(dates, floor) {
   const latest = dates.filter(Boolean).sort().at(-1);
-  if (!latest) return today;
+  if (!latest) return floor;
   const d = new Date(`${latest}T00:00:00Z`);
   d.setUTCDate(d.getUTCDate() + 1);
-  return d.toISOString().slice(0, 10);
+  const next = d.toISOString().slice(0, 10);
+  return floor && floor > next ? floor : next;
 }
 
 // new-post.mjs's slug formula (date + title), with a numeric suffix if that
@@ -160,6 +166,10 @@ async function main() {
   const items = listItems();
 
   const pending = countPending(items);
+  if (process.argv.includes('--if-empty') && pending > 0) {
+    console.log(`--if-empty: ${pending} pending item(s) already in the queue, nothing to scaffold`);
+    return;
+  }
   if (pending >= BUFFER_CAP) {
     console.log(`buffer full — ${pending} pending item(s) in the queue, nothing to scaffold`);
     return;
@@ -181,7 +191,10 @@ async function main() {
     return;
   }
 
-  const date = nextDate(items.map((x) => x.date), new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10));
+  // floor = tomorrow (IST): prep-post approves the day before, daily-post publishes at
+  // 09:00 IST — a draft dated today or earlier would skip the review window entirely.
+  const istTomorrow = new Date(Date.now() + 5.5 * 3600e3 + 24 * 3600e3).toISOString().slice(0, 10);
+  const date = nextDate(items.map((x) => x.date), istTomorrow);
   const slug = uniqueSlug(date, pick.title, items.map((x) => x.slug));
   const url = `https://www.soliyog.com/jobs/${pick.id}`;
   console.log(`pick: ${pick.title} @ ${pick.company} (job ${pick.id}, "${pick.experience}", "${pick.location}") -> ${slug}`);

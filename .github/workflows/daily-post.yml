@@ -71,11 +71,18 @@ jobs:
           ISSUE_BODY_FILE: ${{ runner.temp }}/next-issue.md
         run: |
           # after a post, or after the due item expired — otherwise the queue runs dry
-          done_slug=$(git log -1 --format=%s | sed -n 's/^post: \(.*\) -> \(posted\|expired\)$/\1/p')
-          [ -n "$done_slug" ] || { echo "nothing posted or expired this run — not scaffolding"; exit 0; }
+          # On other days, still refill a queue that ran dry (--if-empty: only when nothing
+          # is draft/ready/approved). Without this, one `failed` item stalled every post
+          # from 2026-12-02 to 12-28 while each run reported green.
           git config user.name  "soliyog-bot"
           git config user.email "bot@users.noreply.github.com"
-          node next-post.mjs
+          done_slug=$(git log -1 --format=%s | sed -n 's/^post: \(.*\) -> \(posted\|expired\)$/\1/p')
+          if [ -n "$done_slug" ]; then
+            node next-post.mjs
+          else
+            echo "nothing posted or expired this run — scaffolding only if the queue is empty"
+            node next-post.mjs --if-empty
+          fi
 
       - name: write commentary for the new draft
         id: commentary

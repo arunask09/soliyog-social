@@ -129,7 +129,7 @@ export async function fetchJob(idOrUrl) {
 
   const out = {
     id, url,
-    title: String(ld.title).trim(),
+    title: String(ld.title).replace(/\s*[([]\s*[)\]]/g, '').replace(/\s+/g, ' ').trim(),  // soliyog.com data can carry empty "( )" (job 2088)
     company: (ld.hiringOrganization?.name || '').trim(),
     location, employmentType, experience,
     industry: (ld.industry || '').trim(),
