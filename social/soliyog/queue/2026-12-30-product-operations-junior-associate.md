@@ -1,6 +1,6 @@
 ---
 slug: 2026-12-30-product-operations-junior-associate
-date: 2026-12-30
+date: 2026-12-29
 status: ready
 theme: dark
 platforms: [instagram, facebook, linkedin, telegram]
