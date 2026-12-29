@@ -1,17 +1,16 @@
 ---
 slug: 2026-12-30-junior-network-engineer
 date: 2026-12-30
-status: draft
+status: ready
 theme: dark
 platforms: [instagram, facebook, linkedin, telegram]
 source_url: https://www.soliyog.com/jobs/2066
 role_tests: |
-  # "What this role tests" — 3-4 bullets, read from THIS listing only (interview mode,
-  # stated requirements, what the work actually is). No generic role-family stereotypes.
-  # Leave unfilled to omit the block from the poster.
+  - Junior-level network engineering within a corporate IT setup
+  - Full-time network operations and infrastructure support
+  - Specific networking tools and interview stages are not disclosed
 soliyog_read: |
-  # "Why this one's worth a look" — 1-2 calm sentences grounded in what the listing says.
-  # Leave unfilled to omit it from the poster and captions.
+  The junior title makes it worth tracking, but the listing omits the actual tech stack and requirements. You will need to ask upfront during screening whether they expect existing routing experience or provide structured training.
 caption_instagram: |
   Junior Network Engineer at Elanco
   
