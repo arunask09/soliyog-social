@@ -1,7 +1,7 @@
 ---
 slug: 2026-12-30-product-operations-junior-associate
 date: 2026-12-29
-status: approved
+status: posted
 theme: dark
 platforms: [instagram, facebook, linkedin, telegram]
 source_url: https://www.soliyog.com/jobs/2088
@@ -66,9 +66,9 @@ caption_telegram: |
   Not affiliated with StraitsX. Check their careers page before applying.
   
   #productoperationsjuniora #fresherjobs
-image_url:
-posted_at:
-post_ids:
+image_url: https://cdn.jsdelivr.net/gh/arunask09/soliyog-social@a3488b26ca923e54ec5048af8849c06073268431/social/soliyog/queue/assets/2026-12-29-2026-12-30-product-operations-junior-associate.jpg
+posted_at: 2026-12-29T03:31:39.892Z
+post_ids: {"facebook":"1289252704274108_122146565823464634","instagram":"17878847184602047","linkedin":"6b33298f2e0f5d2fa04ebb8d","telegram":"184"}
 ---
 
 # Product Operations Junior Associate — StraitsX
