@@ -106,3 +106,24 @@ jobs:
             --title "$(cat "${{ steps.next.outputs.title_file }}")" \
             --body-file "${{ steps.next.outputs.body_file }}" \
             --label needs-commentary
+
+      - name: close needs-commentary issues whose draft has moved on
+        # Nothing used to close these: when commentary was later written (by hand or by
+        # prep-post's retry), or the slot passed, the issue stayed open — 15 piled up by
+        # 2026-12-29. Runs even if earlier steps failed: it only reads queue status.
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git pull -q --ff-only || true   # pick up commits this run pushed (scaffold, commentary)
+          for n in $(gh issue list --label needs-commentary --state open --json number -q '.[].number'); do
+            f=$(gh issue view "$n" --json body -q .body | grep -o 'social/soliyog/queue/[a-z0-9-]*\.md' | head -1)
+            [ -n "$f" ] || continue                       # not one of ours — leave it alone
+            if [ ! -f "$f" ]; then
+              gh issue close "$n" --comment "Closing — the draft's queue file no longer exists."
+              continue
+            fi
+            status=$(sed -n 's/^status: *//p' "$f" | head -1)
+            [ "$status" = "draft" ] && continue           # still waiting on commentary
+            gh issue close "$n" --comment "Closing — the draft is now \`$status\`, so no commentary is needed here."
+          done
