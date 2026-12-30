@@ -1,7 +1,7 @@
 ---
 slug: 2026-12-30-junior-network-engineer
 date: 2026-12-30
-status: approved
+status: posted
 theme: dark
 platforms: [instagram, facebook, linkedin, telegram]
 source_url: https://www.soliyog.com/jobs/2066
@@ -65,9 +65,9 @@ caption_telegram: |
   Not affiliated with Elanco. Check their careers page before applying.
   
   #juniornetworkengineer #fresherjobs
-image_url:
-posted_at:
-post_ids:
+image_url: https://cdn.jsdelivr.net/gh/arunask09/soliyog-social@b11fcaf6c983c1a4a5bbf034ffd1306f28a1e8b1/social/soliyog/queue/assets/2026-12-30-2026-12-30-junior-network-engineer.jpg
+posted_at: 2026-12-30T03:31:34.298Z
+post_ids: {"facebook":"1289252704274108_122146915305464634","instagram":"18117833954219146","linkedin":"6b347b0a83506ddadd10db83","telegram":"186"}
 ---
 
 # Junior Network Engineer — Elanco
