@@ -1,7 +1,7 @@
 ---
 slug: 2026-12-31-trained-oracle-fusion-scm-fresher
 date: 2026-12-31
-status: approved
+status: posted
 theme: light
 platforms: [instagram, facebook, linkedin, telegram]
 source_url: https://www.soliyog.com/jobs/2106
@@ -66,9 +66,9 @@ caption_telegram: |
   Not affiliated with bTranz. Check their careers page before applying.
   
   #trainedoraclefusionscmfr #fresherjobs
-image_url:
-posted_at:
-post_ids:
+image_url: https://cdn.jsdelivr.net/gh/arunask09/soliyog-social@399447a8a0e58da5fed05cff206540fc5745e223/social/soliyog/queue/assets/2026-12-31-2026-12-31-trained-oracle-fusion-scm-fresher.jpg
+posted_at: 2026-12-31T03:31:53.596Z
+post_ids: {"facebook":"1289252704274108_122147197077464634","instagram":"18424431577083282","linkedin":"6b35cc9d5871fb99d5a69b10","telegram":"188"}
 ---
 
 # Trained Oracle Fusion SCM-Fresher — bTranz
