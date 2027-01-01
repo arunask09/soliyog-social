@@ -1,7 +1,7 @@
 ---
 slug: 2027-01-01-junior-associate-accounts-payable
 date: 2027-01-01
-status: approved
+status: posted
 theme: light
 platforms: [instagram, facebook, linkedin, telegram]
 source_url: https://www.soliyog.com/jobs/2111
@@ -69,9 +69,9 @@ caption_telegram: |
   Not affiliated with Oceaneering. Check their careers page before applying.
   
   #juniorassociateaccountsp #fresherjobs
-image_url:
-posted_at:
-post_ids:
+image_url: https://cdn.jsdelivr.net/gh/arunask09/soliyog-social@8eecb853ad3fd788bd00ba60bd7d59e4fabb7764/social/soliyog/queue/assets/2027-01-01-2027-01-01-junior-associate-accounts-payable.jpg
+posted_at: 2027-01-01T03:31:25.531Z
+post_ids: {"facebook":"1289252704274108_122147651901464634","instagram":"17925852705242730","linkedin":"6b371e015871fb99d53609b2","telegram":"190"}
 ---
 
 # Junior Associate, Accounts payable — Oceaneering
