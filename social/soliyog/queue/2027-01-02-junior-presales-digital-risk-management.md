@@ -1,7 +1,7 @@
 ---
 slug: 2027-01-02-junior-presales-digital-risk-management
 date: 2027-01-02
-status: ready
+status: approved
 theme: dark
 platforms: [instagram, facebook, linkedin, telegram]
 source_url: https://www.soliyog.com/jobs/2117
@@ -18,16 +18,22 @@ caption_instagram: |
   Salary: ₹2,50,000–3,00,000/yr
   Apply by: 30 Jan
   
+  Soliyog's read: This genuinely hires recent graduates into niche cybersecurity and AI consulting presales. The pay is modest, and you must quickly grasp complex enterprise risk topics to pitch effectively.
+  
   Full listing and how to apply — link in bio.
   Not affiliated with Kanoo Elite. Check their careers page before applying.
   
   #juniorpresalesdigitalris #fresherjobs
+  
+  Join our Telegram for daily fresher job alerts — link in bio.
 caption_facebook: |
   Junior Presales - Digital Risk Management at Kanoo Elite
   
   Type: Full-time
   Salary: ₹2,50,000–3,00,000/yr
   Apply by: 30 Jan
+  
+  Soliyog's read: This genuinely hires recent graduates into niche cybersecurity and AI consulting presales. The pay is modest, and you must quickly grasp complex enterprise risk topics to pitch effectively.
   
   Full listing and how to apply — link in the comments.
   Not affiliated with Kanoo Elite. Check their careers page before applying.
@@ -40,17 +46,23 @@ caption_linkedin: |
   Salary: ₹2,50,000–3,00,000/yr
   Apply by: 30 Jan
   
+  Soliyog's read: This genuinely hires recent graduates into niche cybersecurity and AI consulting presales. The pay is modest, and you must quickly grasp complex enterprise risk topics to pitch effectively.
+  
   Full listing and how to apply:
   https://www.soliyog.com/jobs/2117
   Not affiliated with Kanoo Elite. Check their careers page before applying.
   
   #juniorpresalesdigitalris #fresherjobs
+  
+  Join our Telegram for daily fresher job alerts: https://t.me/soliyogjobupdates
 caption_telegram: |
   Junior Presales - Digital Risk Management at Kanoo Elite
   
   Type: Full-time
   Salary: ₹2,50,000–3,00,000/yr
   Apply by: 30 Jan
+  
+  Soliyog's read: This genuinely hires recent graduates into niche cybersecurity and AI consulting presales. The pay is modest, and you must quickly grasp complex enterprise risk topics to pitch effectively.
   
   Full listing and how to apply:
   https://www.soliyog.com/jobs/2117
