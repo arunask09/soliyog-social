@@ -1,7 +1,7 @@
 ---
 slug: 2027-01-02-junior-presales-digital-risk-management
 date: 2027-01-02
-status: approved
+status: posted
 theme: dark
 platforms: [instagram, facebook, linkedin, telegram]
 source_url: https://www.soliyog.com/jobs/2117
@@ -69,9 +69,9 @@ caption_telegram: |
   Not affiliated with Kanoo Elite. Check their careers page before applying.
   
   #juniorpresalesdigitalris #fresherjobs
-image_url:
-posted_at:
-post_ids:
+image_url: https://raw.githubusercontent.com/arunask09/soliyog-social/e88c06a4d5bc69b3bb251863427b1f61320bb18d/social/soliyog/queue/assets/2027-01-02-2027-01-02-junior-presales-digital-risk-management.jpg
+posted_at: 2027-01-02T03:31:27.820Z
+post_ids: {"facebook":"1289252704274108_122147952771464634","instagram":"17994897552087921","linkedin":"6b386f825871fb99d5c63999","telegram":"192"}
 ---
 
 # Junior Presales - Digital Risk Management — Kanoo Elite
